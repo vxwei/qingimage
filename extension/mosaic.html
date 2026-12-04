@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>打马赛克 · 轻图床助手</title>
+<link rel="stylesheet" href="mosaic.css">
+</head>
+<body>
+  <div class="wrap">
+    <h2>打马赛克</h2>
+    <p class="hint">在图上拖出方框打码，可框多个区域；只在浏览器里处理，原图不会上传。GIF 动图不支持打码。</p>
+    <div class="canvas-wrap"><canvas id="cv"></canvas></div>
+    <div class="tools">
+      <label>颗粒 <input type="range" id="size" min="6" max="48" step="2" value="16"> <span id="sizeVal">16px</span></label>
+      <span id="count">已框 0 处</span>
+    </div>
+    <div class="actions">
+      <button id="undo">撤销上一框</button>
+      <button id="clear">清除全部</button>
+      <span class="spacer"></span>
+      <button id="skip">直接上传</button>
+      <button id="apply" class="primary">应用并上传</button>
+    </div>
+    <div id="status"></div>
+    <div id="result" class="hidden">
+      <div class="result-link" id="resultLink" title="点击复制"></div>
+      <div class="hint">链接已复制，点击可再次复制</div>
+      <button id="closeBtn">关闭本页</button>
+    </div>
+  </div>
+  <script src="lib.js"></script>
+  <script src="mosaic.js"></script>
+</body>
+</html>

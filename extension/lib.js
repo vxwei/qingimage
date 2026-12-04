@@ -5,12 +5,27 @@
 const Q_DEFAULT_SERVER = "";
 
 async function qGetConfig() {
-  const d = await chrome.storage.local.get(["server", "token", "format"]);
+  const d = await chrome.storage.local.get(["server", "token", "format", "mosaic"]);
   return {
     server: (d.server || Q_DEFAULT_SERVER).replace(/\/+$/, ""),
     token: d.token || "",
     format: d.format || "markdown",
+    mosaic: d.mosaic === true,
   };
+}
+
+// 打码只处理静态图；GIF 动图、AVIF 不进编辑器，直接上传
+function qIsMosaicable(f) {
+  return !!f && ["image/jpeg", "image/png", "image/webp", "image/bmp"].includes(f.type);
+}
+
+// 从图片地址取一个文件名，取不到就按类型生成一个
+function qMosaicName(srcUrl, type) {
+  try {
+    const base = decodeURIComponent(new URL(srcUrl).pathname.split("/").pop() || "");
+    if (/\.(png|jpe?g|webp|bmp)$/i.test(base)) return base;
+  } catch (e) {}
+  return "image-" + Date.now() + qExtForType(type);
 }
 
 function qFormatLink(links, format) {
@@ -40,10 +55,16 @@ async function qCopyText(text) {
       justification: "把上传后的图片链接复制到剪贴板",
     });
   } catch (e) { /* already open */ }
-  try {
-    const r = await chrome.runtime.sendMessage({ type: "qing-copy", text });
-    if (r && r.ok) return true;
-  } catch (e) { /* no receiver */ }
+  // offscreen 文档刚建好时里面的消息监听可能还没注册上，第一次
+  // sendMessage 常因“没有接收方”失败，链接就复制不上；多试几次，等它就绪。
+  // 右键上传全靠这一条复制，之前失败一次就直接认了。
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = await chrome.runtime.sendMessage({ type: "qing-copy", text });
+      if (r && r.ok) return true;
+    } catch (e) { /* no receiver yet — retry */ }
+    await new Promise(res => setTimeout(res, 150));
+  }
   if (typeof document !== "undefined") {
     try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
     try {
