@@ -21,12 +21,14 @@
 
 ## 下载编译好的二进制（不用自己编译）
 
-- Linux x86_64（VPS）：[qingimage-linux-amd64](https://github.com/vxwei/qingimage/releases/download/v1.1/qingimage-linux-amd64)
-- Linux ARM64（ARM 小鸡）：[qingimage-linux-arm64](https://github.com/vxwei/qingimage/releases/download/v1.1/qingimage-linux-arm64)
-- FreeBSD x86_64（Serv00）：[qingimage-freebsd-amd64](https://github.com/vxwei/qingimage/releases/download/v1.1/qingimage-freebsd-amd64)
-- 校验值：[SHA256SUMS.txt](https://github.com/vxwei/qingimage/releases/download/v1.1/SHA256SUMS.txt)
+- Linux x86_64（VPS）：[qingimage-linux-amd64](https://github.com/vxwei/qingimage/releases/download/v1.1.1/qingimage-linux-amd64)
+- Linux ARM64（ARM 小鸡）：[qingimage-linux-arm64](https://github.com/vxwei/qingimage/releases/download/v1.1.1/qingimage-linux-arm64)
+- FreeBSD x86_64（Serv00）：[qingimage-freebsd-amd64](https://github.com/vxwei/qingimage/releases/download/v1.1.1/qingimage-freebsd-amd64)
+- 校验值：[SHA256SUMS.txt](https://github.com/vxwei/qingimage/releases/download/v1.1.1/SHA256SUMS.txt)
 
 下载后 `chmod +x` 就能跑，不用装 Go。
+
+> v1.1.1（2026-12-07）：图床本身无功能变化，仅把内置的插件包更新到 1.1.2（右键上传修复），网站上的插件下载随之更新。
 
 ## 方式一：VPS（Docker，5 分钟）
 
@@ -63,7 +65,7 @@ docker compose up -d --build
 ```bash
 # 1. 在 Serv00 上直接下载 FreeBSD 版，不用自己编译
 mkdir -p ~/image-host && cd ~/image-host
-curl -LO https://github.com/vxwei/qingimage/releases/download/v1.1/qingimage-freebsd-amd64
+curl -LO https://github.com/vxwei/qingimage/releases/download/v1.1.1/qingimage-freebsd-amd64
 chmod +x qingimage-freebsd-amd64
 ```
 
@@ -137,7 +139,7 @@ server {
 <summary>不用 Docker：直接跑二进制</summary>
 
 ```bash
-# 直接下载编译好的（不用装 Go）：https://github.com/vxwei/qingimage/releases/download/v1.1/qingimage-linux-amd64
+# 直接下载编译好的（不用装 Go）：https://github.com/vxwei/qingimage/releases/download/v1.1.1/qingimage-linux-amd64
 # ARM 用 qingimage-linux-arm64；想自己编就 git clone 仓库再 go build -o image-host .（需要 Go 1.27+）
 chmod +x qingimage-linux-amd64
 IMG_ADMIN_PASSWORD=你的密码 ./qingimage-linux-amd64   # 监听 8080 端口
